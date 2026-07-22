@@ -1,0 +1,141 @@
+{
+  "stage": 26,
+  "webgl": {
+    "enabled": false,
+    "strength": 1.0,
+    "renderScale": 1.0,
+    "maximumDeviceScale": 1.0,
+    "exposure": 1.028,
+    "contrast": 1.068,
+    "saturation": 1.145,
+    "warmth": 0.036,
+    "blackPoint": 0.012,
+    "sharpen": 0.16,
+    "clarity": 0.032,
+    "vignette": 0.045,
+    "grain": 0.0015,
+    "pixelBudget": 921600
+  },
+  "dayCycleSeconds": 180,
+  "weather": {
+    "snowCount": 24,
+    "intensity": 0.72
+  },
+  "props": [
+    {
+      "x": 570,
+      "y": 1030,
+      "frame": 1,
+      "scale": 0.78,
+      "layer": "ground"
+    },
+    {
+      "x": 1510,
+      "y": 980,
+      "frame": 0,
+      "scale": 0.72,
+      "layer": "ground"
+    },
+    {
+      "x": 1170,
+      "y": 1680,
+      "frame": 2,
+      "scale": 0.72,
+      "layer": "ground"
+    },
+    {
+      "x": 410,
+      "y": 1860,
+      "frame": 3,
+      "scale": 1.05,
+      "layer": "front"
+    },
+    {
+      "x": 1650,
+      "y": 1880,
+      "frame": 4,
+      "scale": 0.86,
+      "layer": "ground"
+    },
+    {
+      "x": 2180,
+      "y": 1100,
+      "frame": 5,
+      "scale": 0.78,
+      "layer": "ground"
+    },
+    {
+      "x": 2060,
+      "y": 2550,
+      "frame": 6,
+      "scale": 0.72,
+      "layer": "ground"
+    },
+    {
+      "x": 910,
+      "y": 2850,
+      "frame": 7,
+      "scale": 0.78,
+      "layer": "front"
+    },
+    {
+      "x": 2450,
+      "y": 3020,
+      "frame": 3,
+      "scale": 1.15,
+      "layer": "front"
+    }
+  ],
+  "lights": [
+    {
+      "x": 1310,
+      "y": 735,
+      "radius": 170
+    },
+    {
+      "x": 520,
+      "y": 2450,
+      "radius": 180
+    },
+    {
+      "x": 1320,
+      "y": 2450,
+      "radius": 180
+    },
+    {
+      "x": 2165,
+      "y": 2220,
+      "radius": 220
+    },
+    {
+      "x": 2180,
+      "y": 650,
+      "radius": 210
+    }
+  ],
+  "audio": {
+    "ambientVolume": 0.12
+  },
+  "profile": "windowed-compact-stable",
+  "opaqueActors": true,
+  "opaqueMachines": true,
+  "shadows": {
+    "contactAlpha": 0.43,
+    "projectedAlpha": 0.14,
+    "characterContactAlpha": 0.4,
+    "characterProjectedAlpha": 0.105,
+    "directionX": 28,
+    "directionY": 14
+  },
+  "camera": {
+    "enabled": true,
+    "baseZoom": 1.125,
+    "movingZoom": 1.045,
+    "interactionZoom": 1.17,
+    "cargo16Zoom": 0.955,
+    "cargo25Zoom": 0.895,
+    "cargo35Zoom": 0.835,
+    "focusLead": 0.38,
+    "focusHeight": 92
+  }
+}

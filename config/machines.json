@@ -1,0 +1,130 @@
+[
+  {
+    "id": "slicer_v5",
+    "logicId": "slicer",
+    "x": 485,
+    "y": 655,
+    "w": 520,
+    "h": 380,
+    "anchorX": 0.5,
+    "anchorY": 0.86,
+    "sortY": 785
+  },
+  {
+    "id": "oven_v5",
+    "logicId": "oven",
+    "x": 1320,
+    "y": 675,
+    "w": 540,
+    "h": 450,
+    "anchorX": 0.5,
+    "anchorY": 0.88,
+    "sortY": 830
+  },
+  {
+    "id": "counter_v5",
+    "logicId": "counter",
+    "x": 1085,
+    "y": 1365,
+    "w": 520,
+    "h": 370,
+    "anchorX": 0.5,
+    "anchorY": 0.92,
+    "sortY": 1515
+  },
+  {
+    "id": "packer_v5",
+    "logicId": "packer",
+    "x": 1375,
+    "y": 2305,
+    "w": 470,
+    "h": 340,
+    "anchorX": 0.5,
+    "anchorY": 0.9,
+    "sortY": 2420
+  },
+  {
+    "id": "cheeseMixerV10",
+    "logicId": "cheeseMixer",
+    "region": "cheese",
+    "x": 520,
+    "y": 2860,
+    "w": 440,
+    "h": 330,
+    "anchorX": 0.5,
+    "anchorY": 0.9,
+    "sortY": 2975
+  },
+  {
+    "id": "cheeseCounterV10",
+    "logicId": "cheeseCounter",
+    "region": "cheese",
+    "x": 560,
+    "y": 3100,
+    "w": 400,
+    "h": 280,
+    "anchorX": 0.5,
+    "anchorY": 0.92,
+    "sortY": 3215
+  },
+  {
+    "id": "spiceMixerV10",
+    "logicId": "spiceMixer",
+    "region": "spice",
+    "x": 1330,
+    "y": 2860,
+    "w": 450,
+    "h": 340,
+    "anchorX": 0.5,
+    "anchorY": 0.9,
+    "sortY": 2975
+  },
+  {
+    "id": "exportDockV10",
+    "logicId": "exportDock",
+    "region": "spice",
+    "x": 1390,
+    "y": 3100,
+    "w": 400,
+    "h": 280,
+    "anchorX": 0.5,
+    "anchorY": 0.92,
+    "sortY": 3215
+  },
+  {
+    "id": "giantSlicerV15",
+    "logicId": "giantSlicer",
+    "region": "giant",
+    "x": 2180,
+    "y": 650,
+    "w": 760,
+    "h": 520,
+    "anchorX": 0.5,
+    "anchorY": 0.9,
+    "sortY": 890
+  },
+  {
+    "id": "beltRouterV16",
+    "logicId": "beltRouter",
+    "region": "logistics",
+    "x": 1480,
+    "y": 1160,
+    "w": 380,
+    "h": 300,
+    "anchorX": 0.5,
+    "anchorY": 0.9,
+    "sortY": 1270
+  },
+  {
+    "id": "hamWrapperV17",
+    "logicId": "hamWrapper",
+    "region": "ham",
+    "x": 2165,
+    "y": 2220,
+    "w": 780,
+    "h": 590,
+    "anchorX": 0.5,
+    "anchorY": 0.9,
+    "sortY": 2460
+  }
+]

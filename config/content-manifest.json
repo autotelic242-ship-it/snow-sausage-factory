@@ -1,0 +1,19 @@
+{
+  "contentVersion": "2026.07.22.4",
+  "minClientVersion": "26.3.0",
+  "latestClientVersion": "26.3.0",
+  "forceUpdate": false,
+  "notice": "V26.3窗口化低内存稳定版：桌面不再全屏，紧凑素材包降低解码内存，渲染异常自动恢复",
+  "files": {
+    "commercial": "config/commercial.json",
+    "liveops": "config/liveops.json",
+    "recipes": "config/recipes.json",
+    "tasks": "config/tasks.json",
+    "logistics": "config/logistics.json",
+    "ham": "config/ham.json",
+    "showcase": "config/showcase.json",
+    "release": "config/release.json",
+    "retention": "config/retention.json",
+    "visual": "config/visual.json"
+  }
+}

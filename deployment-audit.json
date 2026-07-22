@@ -1,0 +1,22 @@
+{
+  "source": "雪原香肠工坊 V26.3 窗口化低内存稳定版",
+  "targetRepository": "autotelic242-ship-it/snow-sausage-factory",
+  "pagesUrl": "https://autotelic242-ship-it.github.io/snow-sausage-factory/",
+  "fileCount": 133,
+  "totalBytes": 8642669,
+  "largestFile": {
+    "path": "assets/world_v17.webp",
+    "bytes": 789126
+  },
+  "htmlReferencesMissing": [],
+  "assetManifestMissing": [],
+  "javascriptSyntaxFailures": [],
+  "httpSmoke": {
+    "index.html": 200,
+    "css/game_v263.css": 200,
+    "js/game_v263.js": 200,
+    "js/config.generated_v263.js": 200,
+    "assets/world_v17.webp": 200,
+    "config/game.json": 200
+  }
+}

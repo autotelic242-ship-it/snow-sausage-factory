@@ -1,0 +1,127 @@
+{
+  "maxShake": 4.2,
+  "letterboxHeight": 62,
+  "queueGap": 0.18,
+  "upgradeDuration": 2.6,
+  "events": {
+    "factoryStart": {
+      "title": "雪原工坊开机",
+      "subtitle": "第一批香肠即将下线",
+      "color": "#5ee8f2",
+      "duration": 2.2,
+      "zoom": 1.1,
+      "slowmo": 0.72,
+      "once": true
+    },
+    "regionUnlock": {
+      "title": "新厂区建成",
+      "subtitle": "生产规模再次扩张",
+      "color": "#ffd45a",
+      "duration": 2.4,
+      "zoom": 0.9,
+      "slowmo": 0.68,
+      "once": false
+    },
+    "giantArrival": {
+      "title": "巨型原料入场",
+      "subtitle": "整根香肠进入工业切片线",
+      "color": "#5ee8f2",
+      "duration": 2.5,
+      "zoom": 0.84,
+      "slowmo": 0.52,
+      "once": true
+    },
+    "giantComplete": {
+      "title": "整根切片完成",
+      "subtitle": "大量切片连续进入库存",
+      "color": "#ffd45a",
+      "duration": 2.3,
+      "zoom": 0.88,
+      "slowmo": 0.6,
+      "once": true
+    },
+    "meatMountain": {
+      "title": "库存爆仓",
+      "subtitle": "肉山达到60份以上",
+      "color": "#ff725e",
+      "duration": 2.2,
+      "zoom": 0.92,
+      "slowmo": 0.66,
+      "once": true
+    },
+    "cargoTower": {
+      "title": "超高搬运货塔",
+      "subtitle": "一次背起30份商品",
+      "color": "#ffd45a",
+      "duration": 2.1,
+      "zoom": 0.82,
+      "slowmo": 0.7,
+      "once": true
+    },
+    "perfectHam": {
+      "title": "完美火腿诞生",
+      "subtitle": "最高品质 · 单只售价 $90",
+      "color": "#c895ff",
+      "duration": 2.8,
+      "zoom": 0.86,
+      "slowmo": 0.48,
+      "once": true
+    },
+    "truckComplete": {
+      "title": "限时大单完成",
+      "subtitle": "整车订单额外奖励 $300",
+      "color": "#ff7180",
+      "duration": 2.6,
+      "zoom": 0.88,
+      "slowmo": 0.58,
+      "once": true
+    },
+    "customerRush": {
+      "title": "顾客高峰",
+      "subtitle": "连续满意可获得营业额加成",
+      "color": "#43dc82",
+      "duration": 2.0,
+      "zoom": 1.0,
+      "slowmo": 0.78,
+      "once": false
+    },
+    "vipCustomer": {
+      "title": "VIP厨师到店",
+      "subtitle": "服务成功获得高额小费",
+      "color": "#ffd45a",
+      "duration": 1.9,
+      "zoom": 1.05,
+      "slowmo": 0.72,
+      "once": false
+    },
+    "upgrade": {
+      "title": "设备升级变形",
+      "subtitle": "零件装配 · 功率提升",
+      "color": "#5ee8f2",
+      "duration": 1.9,
+      "zoom": 1.06,
+      "slowmo": 0.72,
+      "once": false
+    },
+    "firstSale": {
+      "title": "第一笔营业额",
+      "subtitle": "生产、服务与现金回收正式闭环",
+      "color": "#43dc82",
+      "duration": 2.0,
+      "zoom": 1.05,
+      "slowmo": 0.72,
+      "once": true
+    }
+  },
+  "rush": {
+    "firstDelay": 38,
+    "interval": 155,
+    "duration": 24,
+    "spawnInterval": 0.48,
+    "vipChance": 0.16,
+    "vipTip": 28,
+    "comboWindow": 4.0,
+    "comboBonusPerStep": 1,
+    "maxComboBonus": 8
+  }
+}

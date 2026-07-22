@@ -1,0 +1,27 @@
+:root{color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;height:100dvh;margin:0;overflow:hidden;background:#c8efff;font-family:Arial,"Microsoft YaHei",sans-serif}
+body{touch-action:none;overscroll-behavior:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#app{position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:grid;place-items:center;background:radial-gradient(circle at 50% 8%,#fff,#c7efff 58%,#eef9ff)}
+#game{display:block;width:min(100vw,56.25vh);height:min(177.78vw,100vh);max-width:100vw;max-height:100vh;filter:drop-shadow(0 20px 55px rgba(19,51,80,.22));contain:layout paint size;image-rendering:auto}
+#loading{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:linear-gradient(#d8f4ff,#f4fbff);transition:opacity .3s ease}
+#loading.hidden{opacity:0;pointer-events:none}
+.loading-card{width:min(82vw,480px);padding:34px;border-radius:30px;background:rgba(255,255,255,.94);box-shadow:0 25px 70px rgba(32,70,98,.2);text-align:center}
+.loading-card h1{margin:0 0 10px;color:#173148;font-size:28px}
+.loading-card p{margin:0 0 24px;color:#667f92}
+#loading-bar{height:14px;border-radius:999px;background:#dbe8ee;overflow:hidden}
+#loading-bar>span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#2e79d5,#55d9ed);transition:width .12s linear}
+#loading-label{display:block;margin-top:14px;color:#426177;font-weight:700;font-size:14px}
+
+@media (prefers-reduced-motion:reduce){#loading{transition:none}}
+
+#orientation-hint{display:none;position:fixed;inset:0;z-index:50;place-items:center;align-content:center;gap:12px;background:#102b3a;color:#fff;text-align:center}
+#orientation-hint strong{font-size:28px}
+#orientation-hint span{color:#b9d8e5;font-weight:700}
+@media (orientation:landscape) and (max-height:700px){
+  #orientation-hint{display:grid}
+}
+@media (max-width:420px){
+  .loading-card{width:min(88vw,420px);padding:26px 22px}
+  .loading-card h1{font-size:24px}
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#eaf4f8">
+<meta name="description" content="雪原香肠工坊 V26.3 窗口化低内存稳定版">
+<title>雪原香肠工坊 V26.3 窗口化低内存稳定版</title>
+<link rel="stylesheet" href="css/game_v263.css?v=263">
+</head>
+<body>
+<div id="page-shell">
+  <header id="desktop-header">
+    <div class="brand"><span class="brand-mark"></span><div><strong>雪原香肠工坊</strong><span>V26.3 窗口化低内存稳定版</span></div></div>
+    <div class="window-tools"><em>窗口大小</em><button data-window-size="small" onclick="V263SetWindowSize('small')">小</button><button data-window-size="medium" onclick="V263SetWindowSize('medium')">中</button><button data-window-size="large" onclick="V263SetWindowSize('large')">大</button></div>
+  </header>
+  <main id="stage-wrap">
+    <section id="game-card">
+      <div id="app"><canvas id="game" width="720" height="1280" aria-label="雪原香肠工坊游戏画面"></canvas></div>
+      <div id="loading"><div class="loading-card"><h1>雪原香肠工坊</h1><p>正在加载紧凑素材包并检查存档</p><div id="loading-bar"><span></span></div><span id="loading-label">准备资源 0%</span></div></div>
+      <div id="recovery-overlay" hidden><div class="recovery-card"><h2>画面已安全暂停</h2><p>游戏进度会由双备份存档保护。</p><p id="recovery-message">检测到画面异常</p><button onclick="V263RuntimeGuard.reload()">重新载入稳定模式</button></div></div>
+    </section>
+  </main>
+  <footer id="page-footer">默认使用“中”窗口，不再占满桌面浏览器；现有V26存档继续保留。</footer>
+</div>
+<div id="orientation-hint"><strong>请竖屏游玩</strong><span>旋转设备后将自动恢复</span></div>
+<script src="js/core/AssetLoader.js?v=263"></script>
+<script src="js/core/SaveManager.js"></script><script src="js/core/ObjectPool.js"></script><script src="js/core/SceneManager.js"></script><script src="js/core/BootUI.js"></script><script src="js/core/Analytics.js"></script><script src="js/core/CommercialBridge.js"></script><script src="js/core/PlatformBridge.js"></script><script src="js/core/LiveOpsManager.js"></script>
+<script src="js/config.generated_v263.js?v=263"></script>
+<script src="js/core/DisplayShellV263.js?v=263"></script>
+<script src="js/core/RuntimeGuardV263.js?v=263"></script>
+<script src="js/visual_system_v263.js?v=263"></script>
+<script src="js/game_v263.js?v=263"></script>
+</body></html>

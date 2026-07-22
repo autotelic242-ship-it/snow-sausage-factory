@@ -1,0 +1,234 @@
+[
+  {
+    "id": "baseSales",
+    "label": "售出5份普通香肠",
+    "target": 5,
+    "reward": 30,
+    "stat": "baseSold",
+    "focus": "counter"
+  },
+  {
+    "id": "upgrade",
+    "label": "完成1次设备升级",
+    "target": 1,
+    "reward": 40,
+    "stat": "upgradesBought",
+    "focus": "speed"
+  },
+  {
+    "id": "hirePorter",
+    "label": "雇佣搬运员",
+    "target": 1,
+    "reward": 55,
+    "stat": "porterHired",
+    "focus": "hirePorter"
+  },
+  {
+    "id": "cheeseMade",
+    "label": "制作3份芝士香肠",
+    "target": 3,
+    "reward": 80,
+    "stat": "cheeseMade",
+    "focus": "cheeseMixer"
+  },
+  {
+    "id": "hireChef",
+    "label": "雇佣配方师",
+    "target": 1,
+    "reward": 90,
+    "stat": "chefHired",
+    "focus": "hireChef"
+  },
+  {
+    "id": "spicyMade",
+    "label": "制作3份辣味礼盒",
+    "target": 3,
+    "reward": 120,
+    "stat": "spicyMade",
+    "focus": "spiceMixer"
+  },
+  {
+    "id": "export",
+    "label": "解锁国际出口",
+    "target": 1,
+    "reward": 150,
+    "stat": "exportUnlocked",
+    "focus": "exportDock"
+  },
+  {
+    "id": "hireCashier",
+    "label": "雇佣收银员",
+    "target": 1,
+    "reward": 130,
+    "stat": "cashierHired",
+    "focus": "hireCashier"
+  },
+  {
+    "id": "income",
+    "label": "累计营业额达到$900",
+    "target": 900,
+    "reward": 180,
+    "stat": "totalIncome",
+    "focus": "cash"
+  },
+  {
+    "id": "giantUnlock",
+    "label": "解锁巨型香肠工业区",
+    "target": 1,
+    "reward": 180,
+    "stat": "giantUnlocked",
+    "focus": "giantOrder"
+  },
+  {
+    "id": "giantOrder",
+    "label": "订购1根巨型香肠",
+    "target": 1,
+    "reward": 100,
+    "stat": "giantOrders",
+    "focus": "giantOrder"
+  },
+  {
+    "id": "giantCycle",
+    "label": "完整切完1根巨型香肠",
+    "target": 1,
+    "reward": 220,
+    "stat": "giantCycles",
+    "focus": "giantStart"
+  },
+  {
+    "id": "giantCollect",
+    "label": "领取20份巨型切片",
+    "target": 20,
+    "reward": 160,
+    "stat": "giantSlicesCollected",
+    "focus": "giantOutput"
+  },
+  {
+    "id": "logisticsUnlock",
+    "label": "解锁自动传送网络",
+    "target": 1,
+    "reward": 220,
+    "stat": "logisticsUnlocked",
+    "focus": "beltRoute"
+  },
+  {
+    "id": "beltTransfers",
+    "label": "由传送带运送30份商品",
+    "target": 30,
+    "reward": 220,
+    "stat": "beltTransfers",
+    "focus": "beltRoute"
+  },
+  {
+    "id": "meatMountain",
+    "label": "让任意库存达到60份肉山",
+    "target": 60,
+    "reward": 260,
+    "stat": "maxVisibleInventory",
+    "focus": "raw"
+  },
+  {
+    "id": "carryTower",
+    "label": "一次搬运30份商品",
+    "target": 30,
+    "reward": 240,
+    "stat": "maxCarry",
+    "focus": "capacity"
+  },
+  {
+    "id": "logisticsIncome",
+    "label": "累计营业额达到$2100",
+    "target": 2100,
+    "reward": 320,
+    "stat": "totalIncome",
+    "focus": "cash"
+  },
+  {
+    "id": "hamUnlock",
+    "label": "解锁巨型火腿包裹车间",
+    "target": 1,
+    "reward": 260,
+    "stat": "hamUnlocked",
+    "focus": "hamOrderBlank"
+  },
+  {
+    "id": "hamOrder",
+    "label": "订购1只巨型火腿胚",
+    "target": 1,
+    "reward": 160,
+    "stat": "hamBlanksOrdered",
+    "focus": "hamOrderBlank"
+  },
+  {
+    "id": "hamBaconLoaded",
+    "label": "向机器投入8份长肉条",
+    "target": 8,
+    "reward": 180,
+    "stat": "hamBaconLoaded",
+    "focus": "hamInput"
+  },
+  {
+    "id": "hamComplete",
+    "label": "完成1只包裹火腿",
+    "target": 1,
+    "reward": 260,
+    "stat": "hamsCompleted",
+    "focus": "hamOutput"
+  },
+  {
+    "id": "hamPremium",
+    "label": "制作1只优质或完美火腿",
+    "target": 1,
+    "reward": 300,
+    "stat": "highQualityHams",
+    "focus": "hamQualityUpgrade"
+  },
+  {
+    "id": "hamTruckOrder",
+    "label": "完成1次限时货车订单",
+    "target": 1,
+    "reward": 420,
+    "stat": "hamTruckOrdersCompleted",
+    "focus": "hamTruck"
+  },
+  {
+    "id": "showcaseFive",
+    "label": "触发5次关键演出镜头",
+    "target": 5,
+    "reward": 240,
+    "stat": "showcaseEvents",
+    "focus": "cash"
+  },
+  {
+    "id": "rushComplete",
+    "label": "经历1次顾客高峰",
+    "target": 1,
+    "reward": 260,
+    "stat": "customerRushes",
+    "focus": "counter"
+  },
+  {
+    "id": "vipThree",
+    "label": "成功服务3位VIP顾客",
+    "target": 3,
+    "reward": 320,
+    "stat": "vipServed",
+    "focus": "counter"
+  },
+  {
+    "id": "comboEight",
+    "label": "达到8次连续满意",
+    "target": 8,
+    "reward": 360,
+    "stat": "bestCombo",
+    "focus": "counter"
+  },
+  {
+    "id": "cinematicFinalIncome",
+    "label": "累计营业额达到$6800",
+    "target": 6800,
+    "reward": 900,
+    "stat": "totalIncome",
+    "focus": "cash"
+  }
+]

@@ -1,0 +1,67 @@
+{
+  "regions": [
+    {
+      "id": "packing",
+      "label": "高级包装区",
+      "threshold": 170,
+      "focus": [
+        1390,
+        2050
+      ]
+    },
+    {
+      "id": "cheese",
+      "label": "芝士研发区",
+      "threshold": 300,
+      "focus": [
+        520,
+        2800
+      ]
+    },
+    {
+      "id": "spice",
+      "label": "辣味工坊",
+      "threshold": 560,
+      "focus": [
+        1300,
+        2800
+      ]
+    },
+    {
+      "id": "export",
+      "label": "国际出口",
+      "threshold": 850,
+      "focus": [
+        1400,
+        3110
+      ]
+    },
+    {
+      "id": "giant",
+      "label": "巨型香肠工业区",
+      "threshold": 950,
+      "focus": [
+        2180,
+        690
+      ]
+    },
+    {
+      "id": "logistics",
+      "label": "自动传送网络",
+      "threshold": 1250,
+      "focus": [
+        1480,
+        1160
+      ]
+    },
+    {
+      "id": "ham",
+      "label": "巨型火腿包裹车间",
+      "threshold": 2200,
+      "focus": [
+        2165,
+        2220
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "speed": {
+    "level": 0,
+    "cost": 25,
+    "costScale": 1.55,
+    "value": 28
+  },
+  "capacity": {
+    "level": 0,
+    "cost": 35,
+    "costScale": 1.55,
+    "value": 5
+  },
+  "slice": {
+    "level": 0,
+    "cost": 45,
+    "costScale": 1.55,
+    "factor": 0.78,
+    "minimum": 0.31
+  },
+  "oven": {
+    "level": 0,
+    "cost": 50,
+    "costScale": 1.55,
+    "factor": 0.77,
+    "minimum": 0.37
+  }
+}

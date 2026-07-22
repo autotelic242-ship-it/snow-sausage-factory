@@ -1,0 +1,76 @@
+{
+  "release": {
+    "version": "26.0.0",
+    "channel": "visual-candidate",
+    "latestVersion": "26.0.0",
+    "privacy": "分析事件仅保存在当前设备；正式渠道接入前不会上传网络"
+  },
+  "dailyRewards": [
+    30,
+    45,
+    60,
+    80,
+    110,
+    160,
+    250
+  ],
+  "offline": {
+    "minimumSeconds": 60,
+    "maximumSeconds": 14400,
+    "basePerMinute": 2,
+    "regionBonuses": {
+      "packing": 1,
+      "cheese": 3,
+      "spice": 5,
+      "export": 8
+    },
+    "staffBonusPerWorker": 1.5,
+    "maximumReward": 6000
+  },
+  "rewardedPlacements": {
+    "offlineDouble": {
+      "label": "离线收益翻倍",
+      "reward": "x2"
+    },
+    "productionBoost": {
+      "label": "生产加速",
+      "seconds": 120,
+      "multiplier": 2
+    },
+    "instantCash": {
+      "label": "应急订单",
+      "cash": 100
+    }
+  },
+  "skins": [
+    {
+      "id": "arctic",
+      "label": "雪原蓝",
+      "description": "默认工坊制服",
+      "cost": 0,
+      "filter": "none",
+      "accent": "#5bd9ec"
+    },
+    {
+      "id": "honey",
+      "label": "蜂蜜橙",
+      "description": "暖色节庆制服",
+      "cost": 350,
+      "filter": "saturate(1.28) brightness(1.045) sepia(.30) hue-rotate(-12deg)",
+      "accent": "#f2ad3c"
+    },
+    {
+      "id": "aurora",
+      "label": "极光紫",
+      "description": "高级出口制服",
+      "cost": 650,
+      "filter": "saturate(1.38) brightness(1.04) hue-rotate(52deg)",
+      "accent": "#a675e8"
+    }
+  ],
+  "analytics": {
+    "storageKey": "snowSausageAnalyticsV26",
+    "maxEvents": 500,
+    "localOnly": true
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "unlockAt": 2200,
+  "blankCost": 180,
+  "inboundSeconds": 2.6,
+  "baconRequired": 8,
+  "spiceRequired": 2,
+  "baconSupplyCap": 32,
+  "spiceSupplyCap": 16,
+  "baconRestockSeconds": 1.8,
+  "spiceRestockSeconds": 3.2,
+  "baseWrapInterval": 0.62,
+  "minimumWrapInterval": 0.28,
+  "speedFactor": 0.84,
+  "seasonSeconds": 2.0,
+  "baseBakeSeconds": 7.0,
+  "minimumBakeSeconds": 4.2,
+  "speedUpgradeCost": 260,
+  "qualityUpgradeCost": 320,
+  "maxUpgradeLevel": 5,
+  "prices": {
+    "normal": 60,
+    "premium": 75,
+    "perfect": 90
+  },
+  "qualityRules": {
+    "premiumSpeedLevel": 2,
+    "premiumQualityLevel": 1,
+    "perfectSpeedLevel": 3,
+    "perfectQualityLevel": 3,
+    "perfectRequiresOrder": true
+  },
+  "order": {
+    "firstDelaySeconds": 18,
+    "intervalSeconds": 165,
+    "durationSeconds": 90,
+    "required": 3,
+    "completionBonus": 300
+  }
+}

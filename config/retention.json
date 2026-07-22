@@ -1,0 +1,279 @@
+{
+  "version": 1,
+  "daily": {
+    "contractsPerDay": 3,
+    "completionChest": {
+      "money": 180,
+      "medals": 1
+    },
+    "weeklyChest": {
+      "money": 700,
+      "medals": 3
+    },
+    "templates": [
+      {
+        "id": "base_sales",
+        "label": "售出普通香肠",
+        "stat": "baseSold",
+        "target": 12,
+        "reward": 90,
+        "mode": "delta"
+      },
+      {
+        "id": "income",
+        "label": "新增营业额",
+        "stat": "totalIncome",
+        "target": 260,
+        "reward": 110,
+        "mode": "delta"
+      },
+      {
+        "id": "upgrade",
+        "label": "完成设备升级",
+        "stat": "upgradesBought",
+        "target": 1,
+        "reward": 100,
+        "mode": "delta"
+      },
+      {
+        "id": "cheese",
+        "label": "制作芝士香肠",
+        "stat": "cheeseMade",
+        "target": 5,
+        "reward": 125,
+        "mode": "delta",
+        "requires": "cheese"
+      },
+      {
+        "id": "spicy",
+        "label": "制作辣味礼盒",
+        "stat": "spicyMade",
+        "target": 4,
+        "reward": 150,
+        "mode": "delta",
+        "requires": "spice"
+      },
+      {
+        "id": "vip",
+        "label": "服务VIP顾客",
+        "stat": "vipServed",
+        "target": 2,
+        "reward": 145,
+        "mode": "delta"
+      },
+      {
+        "id": "combo",
+        "label": "达到满意连击",
+        "stat": "dailyBestCombo",
+        "target": 6,
+        "reward": 135,
+        "mode": "peak"
+      },
+      {
+        "id": "giant",
+        "label": "完成巨型切片循环",
+        "stat": "giantCycles",
+        "target": 1,
+        "reward": 190,
+        "mode": "delta",
+        "requires": "giant"
+      },
+      {
+        "id": "belt",
+        "label": "传送带运送商品",
+        "stat": "beltTransfers",
+        "target": 24,
+        "reward": 175,
+        "mode": "delta",
+        "requires": "logistics"
+      },
+      {
+        "id": "ham",
+        "label": "完成包裹火腿",
+        "stat": "hamsCompleted",
+        "target": 1,
+        "reward": 220,
+        "mode": "delta",
+        "requires": "ham"
+      },
+      {
+        "id": "truck",
+        "label": "完成雪地货车订单",
+        "stat": "hamTruckOrdersCompleted",
+        "target": 1,
+        "reward": 280,
+        "mode": "delta",
+        "requires": "ham"
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "id": "opening",
+      "label": "第一章 · 雪原开业",
+      "endTask": "hirePorter",
+      "reward": {
+        "money": 120,
+        "medals": 1
+      }
+    },
+    {
+      "id": "recipes",
+      "label": "第二章 · 双配方研发",
+      "endTask": "income",
+      "reward": {
+        "money": 220,
+        "medals": 1
+      }
+    },
+    {
+      "id": "giant",
+      "label": "第三章 · 巨型工业化",
+      "endTask": "giantCollect",
+      "reward": {
+        "money": 320,
+        "medals": 2
+      }
+    },
+    {
+      "id": "logistics",
+      "label": "第四章 · 自动物流网",
+      "endTask": "logisticsIncome",
+      "reward": {
+        "money": 450,
+        "medals": 2
+      }
+    },
+    {
+      "id": "ham",
+      "label": "第五章 · 火腿出口季",
+      "endTask": "cinematicFinalIncome",
+      "reward": {
+        "money": 700,
+        "medals": 4
+      }
+    }
+  ],
+  "ranks": [
+    {
+      "id": "rookie",
+      "label": "见习工坊",
+      "threshold": 0,
+      "reward": {
+        "money": 0,
+        "medals": 0
+      },
+      "color": "#8aa2af"
+    },
+    {
+      "id": "bronze",
+      "label": "青铜工坊",
+      "threshold": 800,
+      "reward": {
+        "money": 100,
+        "medals": 1
+      },
+      "color": "#bd7b4d"
+    },
+    {
+      "id": "silver",
+      "label": "白银工坊",
+      "threshold": 2200,
+      "reward": {
+        "money": 200,
+        "medals": 1
+      },
+      "color": "#aebfc8"
+    },
+    {
+      "id": "gold",
+      "label": "黄金工坊",
+      "threshold": 5000,
+      "reward": {
+        "money": 350,
+        "medals": 2
+      },
+      "color": "#e5b43b"
+    },
+    {
+      "id": "platinum",
+      "label": "铂金工坊",
+      "threshold": 9500,
+      "reward": {
+        "money": 550,
+        "medals": 2
+      },
+      "color": "#67c6d4"
+    },
+    {
+      "id": "diamond",
+      "label": "钻石工坊",
+      "threshold": 16000,
+      "reward": {
+        "money": 900,
+        "medals": 3
+      },
+      "color": "#8d8bf3"
+    },
+    {
+      "id": "master",
+      "label": "雪原大师",
+      "threshold": 26000,
+      "reward": {
+        "money": 1500,
+        "medals": 4
+      },
+      "color": "#d276db"
+    }
+  ],
+  "season": {
+    "baseGoal": 6800,
+    "endlessGoalStep": 5000,
+    "newGamePlusGoalStep": 1200,
+    "medalIncomeBonus": 0.005,
+    "newGamePlusIncomeBonus": 0.02,
+    "maximumIncomeBonus": 0.2,
+    "newGamePlusProductionBonus": 0.03,
+    "maximumProductionBonus": 0.18,
+    "startingCashPerMedal": 18,
+    "maximumStartingCash": 800,
+    "grades": [
+      {
+        "id": "S",
+        "label": "S · 雪原传奇",
+        "maxSeconds": 1200,
+        "minRegions": 7,
+        "minCombo": 8,
+        "minPerfectHams": 1,
+        "medals": 5
+      },
+      {
+        "id": "A",
+        "label": "A · 工业专家",
+        "maxSeconds": 1800,
+        "minRegions": 6,
+        "minCombo": 6,
+        "minPerfectHams": 0,
+        "medals": 3
+      },
+      {
+        "id": "B",
+        "label": "B · 稳定经营",
+        "maxSeconds": 2700,
+        "minRegions": 5,
+        "minCombo": 3,
+        "minPerfectHams": 0,
+        "medals": 2
+      },
+      {
+        "id": "C",
+        "label": "C · 完成开业",
+        "maxSeconds": 999999,
+        "minRegions": 0,
+        "minCombo": 0,
+        "minPerfectHams": 0,
+        "medals": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "version": "26.3.0",
+  "saveKey": "snowSausageFactoryV26",
+  "title": "雪原香肠工坊 V26.3 窗口化低内存稳定版",
+  "width": 720,
+  "height": 1280,
+  "worldWidth": 2600,
+  "worldHeight": 3350,
+  "fixedStep": 0.008333333333333333,
+  "goal": 6800,
+  "unlockAt": 170,
+  "autosaveSeconds": 3,
+  "player": {
+    "startX": 900,
+    "startY": 1110,
+    "radius": 23,
+    "speed": 292,
+    "acceleration": 1580,
+    "drag": 9.6,
+    "capacity": 10
+  },
+  "quality": {
+    "high": {
+      "particleScale": 1.0,
+      "maxCustomers": 6,
+      "imageSmoothing": "high"
+    },
+    "balanced": {
+      "particleScale": 0.65,
+      "maxCustomers": 5,
+      "imageSmoothing": "medium"
+    },
+    "low": {
+      "particleScale": 0.35,
+      "maxCustomers": 4,
+      "imageSmoothing": "low"
+    }
+  },
+  "artProfile": {
+    "camera": "orthographic 40-degree isometric",
+    "lighting": "warm key + cool ambient + soft AO",
+    "characters": "pre-rendered pseudo-PBR",
+    "customerVariants": 6,
+    "machineAnimationFrames": 12
+  },
+  "tutorialVersion": 1,
+  "releaseChannel": "stable",
+  "performance": {
+    "autoQuality": true,
+    "targetFps": 60,
+    "degradeBelowFps": 50,
+    "upgradeAboveFps": 58,
+    "cullMargin": 180,
+    "maxFrameDt": 0.04,
+    "fpsSampleSeconds": 1.0
+  },
+  "build": "26.3.0-windowed-compact-stable",
+  "contentVersion": "2026.07.22.4",
+  "giantLine": {
+    "unlockAt": 950,
+    "orderCost": 120,
+    "baseSlices": 36,
+    "slicesPerSizeLevel": 6,
+    "baseCutRate": 0.38,
+    "minimumCutRate": 0.18,
+    "inboundSeconds": 2.4
+  },
+  "rawStockCap": 90
+}

@@ -1,0 +1,29 @@
+{
+  "default": "web",
+  "supported": [
+    "web",
+    "wechat",
+    "android_webview"
+  ],
+  "web": {
+    "share": true,
+    "installPwa": true,
+    "cloudSave": false,
+    "payments": false,
+    "rewardedAds": false
+  },
+  "wechat": {
+    "share": true,
+    "installPwa": false,
+    "cloudSave": true,
+    "payments": true,
+    "rewardedAds": true
+  },
+  "android_webview": {
+    "share": true,
+    "installPwa": false,
+    "cloudSave": true,
+    "payments": true,
+    "rewardedAds": true
+  }
+}

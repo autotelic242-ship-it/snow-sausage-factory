@@ -1,0 +1,65 @@
+{
+  "serverTimeOffsetMinutes": 0,
+  "announcement": {
+    "id": "v26_vivid_hd",
+    "title": "V26 高清画面重制",
+    "body": "角色和机器主体不透明显示，色彩、接触阴影、投影阴影与近景镜头全面升级。",
+    "startAt": "2026-07-22T00:00:00Z",
+    "endAt": "2027-03-31T23:59:59Z",
+    "reward": 120
+  },
+  "events": [
+    {
+      "id": "double_income_weekend",
+      "title": "周末双倍营业额",
+      "type": "income_multiplier",
+      "multiplier": 2,
+      "weekdays": [
+        6,
+        0
+      ],
+      "enabled": true
+    },
+    {
+      "id": "cheese_week",
+      "title": "芝士香肠周",
+      "type": "product_bonus",
+      "product": "cheeseSausage",
+      "bonus": 4,
+      "enabled": true
+    }
+  ],
+  "mail": [
+    {
+      "id": "v20_launch_gift",
+      "title": "V20正式首发礼",
+      "body": "感谢参与雪原工坊建设，附赠首发启动资金。",
+      "reward": 180,
+      "expiresDays": 45
+    },
+    {
+      "id": "daily_contract_support",
+      "title": "每日订单补给",
+      "body": "完成三项每日订单即可获得宝箱与雪花勋章。",
+      "reward": 90,
+      "expiresDays": 30
+    }
+  ],
+  "starterPack": {
+    "id": "starter_pack_01",
+    "title": "开业补给包",
+    "priceLabel": "¥6占位",
+    "reward": {
+      "money": 500,
+      "skin": "aurora",
+      "boostSeconds": 300
+    },
+    "enabled": true,
+    "sandboxOnly": true
+  },
+  "hotUpdate": {
+    "manifestUrl": "config/content-manifest.json",
+    "checkOnBoot": true,
+    "allowRollback": true
+  }
+}

@@ -1,0 +1,944 @@
+{
+  "zones": {
+    "raw": {
+      "x": 665,
+      "y": 845,
+      "r": 88
+    },
+    "ovenIn": {
+      "x": 1090,
+      "y": 900,
+      "r": 92
+    },
+    "ovenOut": {
+      "x": 1530,
+      "y": 925,
+      "r": 85
+    },
+    "counter": {
+      "x": 1040,
+      "y": 1580,
+      "r": 105
+    },
+    "cash": {
+      "x": 1395,
+      "y": 1595,
+      "r": 78
+    },
+    "speed": {
+      "x": 390,
+      "y": 1995,
+      "rx": 58,
+      "ry": 38
+    },
+    "capacity": {
+      "x": 610,
+      "y": 2160,
+      "rx": 58,
+      "ry": 38
+    },
+    "slice": {
+      "x": 390,
+      "y": 2310,
+      "rx": 58,
+      "ry": 38
+    },
+    "oven": {
+      "x": 700,
+      "y": 2350,
+      "rx": 58,
+      "ry": 38
+    },
+    "packer": {
+      "x": 1375,
+      "y": 2460,
+      "r": 102
+    },
+    "cheeseSupply": {
+      "x": 335,
+      "y": 2765,
+      "r": 66
+    },
+    "cheeseMixer": {
+      "x": 520,
+      "y": 2985,
+      "r": 78
+    },
+    "cheeseOut": {
+      "x": 710,
+      "y": 2980,
+      "r": 66
+    },
+    "cheeseCounter": {
+      "x": 560,
+      "y": 3200,
+      "r": 76
+    },
+    "chiliSupply": {
+      "x": 1125,
+      "y": 2765,
+      "r": 66
+    },
+    "spiceMixer": {
+      "x": 1330,
+      "y": 2985,
+      "r": 78
+    },
+    "spicyOut": {
+      "x": 1510,
+      "y": 2980,
+      "r": 66
+    },
+    "exportDock": {
+      "x": 1390,
+      "y": 3200,
+      "r": 76
+    },
+    "hirePorter": {
+      "x": 900,
+      "y": 2695,
+      "rx": 44,
+      "ry": 30
+    },
+    "hireChef": {
+      "x": 900,
+      "y": 2910,
+      "rx": 44,
+      "ry": 30
+    },
+    "hireCashier": {
+      "x": 900,
+      "y": 3150,
+      "rx": 44,
+      "ry": 30
+    },
+    "giantOrder": {
+      "x": 1945,
+      "y": 1110,
+      "r": 62
+    },
+    "giantStart": {
+      "x": 2165,
+      "y": 1110,
+      "r": 62
+    },
+    "giantOutput": {
+      "x": 2410,
+      "y": 1000,
+      "r": 76
+    },
+    "giantSizeUpgrade": {
+      "x": 1950,
+      "y": 1225,
+      "rx": 50,
+      "ry": 34
+    },
+    "giantBladeUpgrade": {
+      "x": 2240,
+      "y": 1225,
+      "rx": 50,
+      "ry": 34
+    },
+    "beltRoute": {
+      "x": 1480,
+      "y": 1320,
+      "r": 70
+    },
+    "beltToggle": {
+      "x": 2415,
+      "y": 1170,
+      "r": 60
+    },
+    "beltSpeedUpgrade": {
+      "x": 2340,
+      "y": 1260,
+      "rx": 48,
+      "ry": 34
+    },
+    "beltCapacityUpgrade": {
+      "x": 2070,
+      "y": 1260,
+      "rx": 48,
+      "ry": 34
+    },
+    "hamBaconSupply": {
+      "x": 1910,
+      "y": 1805,
+      "r": 68
+    },
+    "hamSpiceSupply": {
+      "x": 2410,
+      "y": 1805,
+      "r": 68
+    },
+    "hamOrderBlank": {
+      "x": 1915,
+      "y": 2965,
+      "r": 66
+    },
+    "hamInput": {
+      "x": 1995,
+      "y": 2545,
+      "r": 78
+    },
+    "hamOutput": {
+      "x": 2380,
+      "y": 2545,
+      "r": 74
+    },
+    "hamExport": {
+      "x": 2070,
+      "y": 3040,
+      "r": 78
+    },
+    "hamTruck": {
+      "x": 2380,
+      "y": 3040,
+      "r": 78
+    },
+    "hamSpeedUpgrade": {
+      "x": 1905,
+      "y": 3160,
+      "rx": 48,
+      "ry": 34
+    },
+    "hamQualityUpgrade": {
+      "x": 2390,
+      "y": 3160,
+      "rx": 48,
+      "ry": 34
+    }
+  },
+  "stations": {
+    "raw": {
+      "id": "raw",
+      "label": "领取生肉",
+      "shape": "capsule",
+      "ax": 535,
+      "ay": 855,
+      "bx": 770,
+      "by": 855,
+      "r": 72,
+      "standX": 665,
+      "standY": 925,
+      "assist": 140
+    },
+    "ovenIn": {
+      "id": "ovenIn",
+      "label": "投入烟熏炉",
+      "shape": "circle",
+      "x": 1090,
+      "y": 915,
+      "r": 100,
+      "standX": 1090,
+      "standY": 970,
+      "assist": 145
+    },
+    "ovenOut": {
+      "id": "ovenOut",
+      "label": "领取熟食",
+      "shape": "circle",
+      "x": 1530,
+      "y": 940,
+      "r": 92,
+      "standX": 1515,
+      "standY": 1005,
+      "assist": 140
+    },
+    "counter": {
+      "id": "counter",
+      "label": "上架熟食",
+      "shape": "rect",
+      "x": 845,
+      "y": 1510,
+      "w": 485,
+      "h": 170,
+      "standX": 1080,
+      "standY": 1600,
+      "assist": 175
+    },
+    "cash": {
+      "id": "cash",
+      "label": "收取金币",
+      "shape": "circle",
+      "x": 1395,
+      "y": 1600,
+      "r": 84,
+      "standX": 1390,
+      "standY": 1660,
+      "assist": 130
+    },
+    "packer": {
+      "id": "packer",
+      "label": "高级包装 ×9",
+      "shape": "circle",
+      "x": 1375,
+      "y": 2460,
+      "r": 115,
+      "standX": 1375,
+      "standY": 2500,
+      "assist": 155
+    },
+    "cheeseSupply": {
+      "id": "cheeseSupply",
+      "label": "领取芝士",
+      "shape": "circle",
+      "x": 335,
+      "y": 2780,
+      "r": 72,
+      "standX": 355,
+      "standY": 2845,
+      "assist": 110,
+      "holdTime": 0.3,
+      "hint": "停留领取芝士"
+    },
+    "cheeseMixer": {
+      "id": "cheeseMixer",
+      "label": "投入芝士工坊",
+      "shape": "circle",
+      "x": 520,
+      "y": 2990,
+      "r": 84,
+      "standX": 520,
+      "standY": 3040,
+      "assist": 125,
+      "holdTime": 0.42,
+      "hint": "停留投入原料"
+    },
+    "cheeseOut": {
+      "id": "cheeseOut",
+      "label": "领取芝士香肠",
+      "shape": "circle",
+      "x": 710,
+      "y": 2990,
+      "r": 72,
+      "standX": 710,
+      "standY": 3045,
+      "assist": 110,
+      "holdTime": 0.3,
+      "hint": "停留领取成品"
+    },
+    "cheeseCounter": {
+      "id": "cheeseCounter",
+      "label": "上架芝士香肠",
+      "shape": "circle",
+      "x": 560,
+      "y": 3190,
+      "r": 82,
+      "standX": 560,
+      "standY": 3240,
+      "assist": 120,
+      "holdTime": 0.42,
+      "hint": "停留上架出售"
+    },
+    "chiliSupply": {
+      "id": "chiliSupply",
+      "label": "领取辣椒酱",
+      "shape": "circle",
+      "x": 1125,
+      "y": 2780,
+      "r": 72,
+      "standX": 1125,
+      "standY": 2845,
+      "assist": 110,
+      "holdTime": 0.3,
+      "hint": "停留领取辣椒酱"
+    },
+    "spiceMixer": {
+      "id": "spiceMixer",
+      "label": "投入辣味工坊",
+      "shape": "circle",
+      "x": 1330,
+      "y": 2990,
+      "r": 84,
+      "standX": 1330,
+      "standY": 3040,
+      "assist": 125,
+      "holdTime": 0.42,
+      "hint": "停留投入原料"
+    },
+    "spicyOut": {
+      "id": "spicyOut",
+      "label": "领取辣味礼盒",
+      "shape": "circle",
+      "x": 1510,
+      "y": 2990,
+      "r": 72,
+      "standX": 1510,
+      "standY": 3045,
+      "assist": 110,
+      "holdTime": 0.3,
+      "hint": "停留领取礼盒"
+    },
+    "exportDock": {
+      "id": "exportDock",
+      "label": "送往礼盒出口",
+      "shape": "circle",
+      "x": 1390,
+      "y": 3190,
+      "r": 82,
+      "standX": 1390,
+      "standY": 3240,
+      "assist": 120,
+      "holdTime": 0.42,
+      "hint": "停留送往出口"
+    },
+    "hirePorter": {
+      "id": "hirePorter",
+      "label": "雇佣搬运员",
+      "shape": "circle",
+      "x": 900,
+      "y": 2695,
+      "r": 54,
+      "standX": 900,
+      "standY": 2735,
+      "assist": 90,
+      "holdTime": 0.72,
+      "hint": "停留确认雇佣"
+    },
+    "hireChef": {
+      "id": "hireChef",
+      "label": "雇佣配方师",
+      "shape": "circle",
+      "x": 900,
+      "y": 2910,
+      "r": 54,
+      "standX": 900,
+      "standY": 2950,
+      "assist": 90,
+      "holdTime": 0.72,
+      "hint": "停留确认雇佣"
+    },
+    "hireCashier": {
+      "id": "hireCashier",
+      "label": "雇佣收银员",
+      "shape": "circle",
+      "x": 900,
+      "y": 3150,
+      "r": 54,
+      "standX": 900,
+      "standY": 3190,
+      "assist": 90,
+      "holdTime": 0.72,
+      "hint": "停留确认雇佣"
+    },
+    "giantOrder": {
+      "id": "giantOrder",
+      "label": "订购整根香肠",
+      "shape": "circle",
+      "x": 1945,
+      "y": 1110,
+      "r": 70,
+      "standX": 1945,
+      "standY": 1165,
+      "assist": 112,
+      "holdTime": 0.72,
+      "hint": "停留确认订货"
+    },
+    "giantStart": {
+      "id": "giantStart",
+      "label": "启动巨型切片",
+      "shape": "circle",
+      "x": 2165,
+      "y": 1110,
+      "r": 70,
+      "standX": 2165,
+      "standY": 1165,
+      "assist": 112,
+      "holdTime": 0.48,
+      "hint": "停留拉下启动杆"
+    },
+    "giantOutput": {
+      "id": "giantOutput",
+      "label": "领取巨型切片",
+      "shape": "circle",
+      "x": 2410,
+      "y": 1000,
+      "r": 84,
+      "standX": 2405,
+      "standY": 1060,
+      "assist": 125,
+      "holdTime": 0.32,
+      "hint": "停留领取切片"
+    },
+    "giantSizeUpgrade": {
+      "id": "giantSizeUpgrade",
+      "label": "升级原料尺寸",
+      "shape": "circle",
+      "x": 1950,
+      "y": 1225,
+      "r": 58,
+      "standX": 1950,
+      "standY": 1260,
+      "assist": 95,
+      "holdTime": 0.72,
+      "hint": "停留确认升级"
+    },
+    "giantBladeUpgrade": {
+      "id": "giantBladeUpgrade",
+      "label": "升级刀片速度",
+      "shape": "circle",
+      "x": 2240,
+      "y": 1225,
+      "r": 58,
+      "standX": 2240,
+      "standY": 1260,
+      "assist": 95,
+      "holdTime": 0.72,
+      "hint": "停留确认升级"
+    },
+    "beltRoute": {
+      "id": "beltRoute",
+      "label": "切换熟食去向",
+      "shape": "circle",
+      "x": 1480,
+      "y": 1320,
+      "r": 78,
+      "standX": 1480,
+      "standY": 1365,
+      "assist": 120,
+      "holdTime": 0.48,
+      "hint": "停留切换分流方向"
+    },
+    "beltToggle": {
+      "id": "beltToggle",
+      "label": "启停自动传送",
+      "shape": "circle",
+      "x": 2415,
+      "y": 1170,
+      "r": 68,
+      "standX": 2415,
+      "standY": 1215,
+      "assist": 110,
+      "holdTime": 0.62,
+      "hint": "停留切换传送状态"
+    },
+    "beltSpeedUpgrade": {
+      "id": "beltSpeedUpgrade",
+      "label": "升级传送速度",
+      "shape": "circle",
+      "x": 2340,
+      "y": 1260,
+      "r": 58,
+      "standX": 2340,
+      "standY": 1295,
+      "assist": 95,
+      "holdTime": 0.72,
+      "hint": "停留确认带速升级"
+    },
+    "beltCapacityUpgrade": {
+      "id": "beltCapacityUpgrade",
+      "label": "升级缓存容量",
+      "shape": "circle",
+      "x": 2070,
+      "y": 1260,
+      "r": 58,
+      "standX": 2070,
+      "standY": 1295,
+      "assist": 95,
+      "holdTime": 0.72,
+      "hint": "停留确认缓存升级"
+    },
+    "hamBaconSupply": {
+      "id": "hamBaconSupply",
+      "label": "领取长肉条",
+      "shape": "circle",
+      "x": 1910,
+      "y": 1805,
+      "r": 76,
+      "standX": 1910,
+      "standY": 1860,
+      "assist": 112,
+      "holdTime": 0.3,
+      "hint": "停留领取长肉条"
+    },
+    "hamSpiceSupply": {
+      "id": "hamSpiceSupply",
+      "label": "领取火腿香料",
+      "shape": "circle",
+      "x": 2410,
+      "y": 1805,
+      "r": 76,
+      "standX": 2410,
+      "standY": 1860,
+      "assist": 112,
+      "holdTime": 0.3,
+      "hint": "停留领取香料"
+    },
+    "hamOrderBlank": {
+      "id": "hamOrderBlank",
+      "label": "订购巨型火腿胚",
+      "shape": "circle",
+      "x": 1915,
+      "y": 2965,
+      "r": 74,
+      "standX": 1915,
+      "standY": 3018,
+      "assist": 115,
+      "holdTime": 0.72,
+      "hint": "停留确认订购火腿胚"
+    },
+    "hamInput": {
+      "id": "hamInput",
+      "label": "投入肉条或香料",
+      "shape": "circle",
+      "x": 1995,
+      "y": 2545,
+      "r": 86,
+      "standX": 1995,
+      "standY": 2600,
+      "assist": 128,
+      "holdTime": 0.42,
+      "hint": "停留投入配料"
+    },
+    "hamOutput": {
+      "id": "hamOutput",
+      "label": "领取包裹火腿",
+      "shape": "circle",
+      "x": 2380,
+      "y": 2545,
+      "r": 82,
+      "standX": 2380,
+      "standY": 2600,
+      "assist": 120,
+      "holdTime": 0.34,
+      "hint": "停留领取火腿"
+    },
+    "hamExport": {
+      "id": "hamExport",
+      "label": "送往普通出口",
+      "shape": "circle",
+      "x": 2070,
+      "y": 3040,
+      "r": 86,
+      "standX": 2070,
+      "standY": 3095,
+      "assist": 125,
+      "holdTime": 0.42,
+      "hint": "停留出售火腿"
+    },
+    "hamTruck": {
+      "id": "hamTruck",
+      "label": "送往限时货车",
+      "shape": "circle",
+      "x": 2380,
+      "y": 3040,
+      "r": 86,
+      "standX": 2380,
+      "standY": 3095,
+      "assist": 125,
+      "holdTime": 0.42,
+      "hint": "停留交付订单"
+    },
+    "hamSpeedUpgrade": {
+      "id": "hamSpeedUpgrade",
+      "label": "升级包裹速度",
+      "shape": "circle",
+      "x": 1905,
+      "y": 3160,
+      "r": 58,
+      "standX": 1905,
+      "standY": 3198,
+      "assist": 95,
+      "holdTime": 0.72,
+      "hint": "停留确认速度升级"
+    },
+    "hamQualityUpgrade": {
+      "id": "hamQualityUpgrade",
+      "label": "升级火腿品质",
+      "shape": "circle",
+      "x": 2390,
+      "y": 3160,
+      "r": 58,
+      "standX": 2390,
+      "standY": 3198,
+      "assist": 95,
+      "holdTime": 0.72,
+      "hint": "停留确认品质升级"
+    }
+  },
+  "colliders": [
+    {
+      "id": "slicer",
+      "x": 285,
+      "y": 535,
+      "w": 390,
+      "h": 185
+    },
+    {
+      "id": "oven",
+      "x": 1130,
+      "y": 520,
+      "w": 370,
+      "h": 230
+    },
+    {
+      "id": "counter",
+      "x": 860,
+      "y": 1260,
+      "w": 450,
+      "h": 180
+    },
+    {
+      "id": "rampLeftRail",
+      "x": 1190,
+      "y": 1490,
+      "w": 48,
+      "h": 600
+    },
+    {
+      "id": "rampRightRail",
+      "x": 1605,
+      "y": 1490,
+      "w": 48,
+      "h": 600
+    },
+    {
+      "id": "packer",
+      "x": 1210,
+      "y": 2185,
+      "w": 350,
+      "h": 175
+    },
+    {
+      "id": "fenceLeftTop",
+      "x": 130,
+      "y": 285,
+      "w": 42,
+      "h": 710
+    },
+    {
+      "id": "fenceRightTopA",
+      "x": 1635,
+      "y": 285,
+      "w": 42,
+      "h": 280
+    },
+    {
+      "id": "fenceRightTopB",
+      "x": 1635,
+      "y": 940,
+      "w": 42,
+      "h": 65
+    },
+    {
+      "id": "fenceLeftMid",
+      "x": 130,
+      "y": 1235,
+      "w": 42,
+      "h": 500
+    },
+    {
+      "id": "fenceRightMid",
+      "x": 1635,
+      "y": 1040,
+      "w": 42,
+      "h": 450
+    },
+    {
+      "id": "upgradeLeft",
+      "x": 215,
+      "y": 1800,
+      "w": 35,
+      "h": 610
+    },
+    {
+      "id": "upgradeRight",
+      "x": 895,
+      "y": 1800,
+      "w": 35,
+      "h": 620
+    },
+    {
+      "id": "cheeseMixer",
+      "region": "cheese",
+      "x": 350,
+      "y": 2700,
+      "w": 340,
+      "h": 175
+    },
+    {
+      "id": "cheeseCounter",
+      "region": "cheese",
+      "x": 395,
+      "y": 2985,
+      "w": 330,
+      "h": 125
+    },
+    {
+      "id": "spiceMixer",
+      "region": "spice",
+      "x": 1150,
+      "y": 2700,
+      "w": 360,
+      "h": 180
+    },
+    {
+      "id": "exportDock",
+      "region": "spice",
+      "x": 1225,
+      "y": 2985,
+      "w": 335,
+      "h": 125
+    },
+    {
+      "id": "giantSlicerBody",
+      "region": "giant",
+      "x": 1900,
+      "y": 350,
+      "w": 575,
+      "h": 290
+    },
+    {
+      "id": "giantBridgeNorthRail",
+      "region": "giant",
+      "x": 1580,
+      "y": 600,
+      "w": 365,
+      "h": 35
+    },
+    {
+      "id": "giantBridgeSouthRail",
+      "region": "giant",
+      "x": 1580,
+      "y": 870,
+      "w": 365,
+      "h": 35
+    },
+    {
+      "id": "giantIslandNorth",
+      "region": "giant",
+      "x": 1810,
+      "y": 190,
+      "w": 730,
+      "h": 35
+    },
+    {
+      "id": "giantIslandEast",
+      "region": "giant",
+      "x": 2510,
+      "y": 210,
+      "w": 35,
+      "h": 1130
+    },
+    {
+      "id": "giantIslandSouthA",
+      "region": "giant",
+      "x": 1810,
+      "y": 1310,
+      "w": 275,
+      "h": 35
+    },
+    {
+      "id": "giantIslandSouthB",
+      "region": "giant",
+      "x": 2265,
+      "y": 1310,
+      "w": 280,
+      "h": 35
+    },
+    {
+      "id": "giantIslandWestA",
+      "region": "giant",
+      "x": 1810,
+      "y": 210,
+      "w": 35,
+      "h": 380
+    },
+    {
+      "id": "giantIslandWestB",
+      "region": "giant",
+      "x": 1810,
+      "y": 930,
+      "w": 35,
+      "h": 415
+    },
+    {
+      "id": "beltRouter",
+      "region": "logistics",
+      "x": 1335,
+      "y": 1005,
+      "w": 290,
+      "h": 130
+    },
+    {
+      "id": "hamWrapperBody",
+      "region": "ham",
+      "x": 1895,
+      "y": 1915,
+      "w": 545,
+      "h": 300
+    },
+    {
+      "id": "hamBridgeLeftRail",
+      "region": "ham",
+      "x": 2078,
+      "y": 1300,
+      "w": 30,
+      "h": 355
+    },
+    {
+      "id": "hamBridgeRightRail",
+      "region": "ham",
+      "x": 2242,
+      "y": 1300,
+      "w": 30,
+      "h": 355
+    },
+    {
+      "id": "hamIslandNorthA",
+      "region": "ham",
+      "x": 1795,
+      "y": 1550,
+      "w": 285,
+      "h": 34
+    },
+    {
+      "id": "hamIslandNorthB",
+      "region": "ham",
+      "x": 2270,
+      "y": 1550,
+      "w": 265,
+      "h": 34
+    },
+    {
+      "id": "hamIslandEast",
+      "region": "ham",
+      "x": 2510,
+      "y": 1570,
+      "w": 35,
+      "h": 1695
+    },
+    {
+      "id": "hamIslandSouth",
+      "region": "ham",
+      "x": 1790,
+      "y": 3230,
+      "w": 755,
+      "h": 35
+    },
+    {
+      "id": "hamIslandWest",
+      "region": "ham",
+      "x": 1790,
+      "y": 1570,
+      "w": 35,
+      "h": 1695
+    },
+    {
+      "id": "hamTruckLane",
+      "region": "ham",
+      "x": 2260,
+      "y": 2785,
+      "w": 225,
+      "h": 115
+    }
+  ],
+  "gateCollider": {
+    "id": "gate",
+    "x": 1195,
+    "y": 1955,
+    "w": 450,
+    "h": 82
+  }
+}

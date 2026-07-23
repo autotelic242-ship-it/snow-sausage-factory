@@ -1,0 +1,72 @@
+{
+  "camera": {
+    "type": "ORTHO",
+    "elevationDeg": 40,
+    "azimuthDeg": 45,
+    "frontDirection": "SE"
+  },
+  "player": {
+    "frameSize": [
+      160,
+      220
+    ],
+    "directions": 8,
+    "framesPerDirection": 8,
+    "actions": [
+      "idle",
+      "walk",
+      "carry_idle",
+      "carry_walk",
+      "pickup",
+      "drop",
+      "collect",
+      "celebrate"
+    ]
+  },
+  "customers": {
+    "variants": 6,
+    "frameSize": [
+      144,
+      200
+    ],
+    "directions": 8,
+    "framesPerDirection": 8,
+    "actions": [
+      "idle",
+      "walk",
+      "buy"
+    ]
+  },
+  "machines": {
+    "slicer": {
+      "frameSize": [
+        520,
+        380
+      ],
+      "frames": 12
+    },
+    "oven": {
+      "frameSize": [
+        540,
+        450
+      ],
+      "frames": 12
+    },
+    "counter": {
+      "frameSize": [
+        520,
+        370
+      ],
+      "frames": 12
+    },
+    "packer": {
+      "frameSize": [
+        470,
+        340
+      ],
+      "frames": 12
+    }
+  },
+  "format": "WebP with alpha",
+  "replaceThrough": "config/assets.json"
+}

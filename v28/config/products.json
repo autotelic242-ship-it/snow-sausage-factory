@@ -1,0 +1,63 @@
+{
+  "raw": {
+    "label": "生肉",
+    "asset": "raw",
+    "value": 0
+  },
+  "cooked": {
+    "label": "烟熏香肠",
+    "asset": "cooked",
+    "value": 7
+  },
+  "cheese": {
+    "label": "芝士",
+    "asset": "cheese",
+    "value": 0
+  },
+  "chili": {
+    "label": "辣椒酱",
+    "asset": "chili",
+    "value": 0
+  },
+  "cheeseSausage": {
+    "label": "芝士香肠",
+    "asset": "cheeseSausage",
+    "value": 12
+  },
+  "spicyBox": {
+    "label": "辣味礼盒",
+    "asset": "spicyBox",
+    "value": 18,
+    "exportValue": 25
+  },
+  "baconStrip": {
+    "label": "长肉条",
+    "asset": "baconStripV17",
+    "value": 0
+  },
+  "hamSpice": {
+    "label": "火腿香料",
+    "asset": "hamSpiceV17",
+    "value": 0
+  },
+  "hamBlank": {
+    "label": "巨型火腿胚",
+    "asset": "hamBlankV17",
+    "value": 0
+  },
+  "wrappedHamNormal": {
+    "label": "普通包裹火腿",
+    "asset": "wrappedHamNormalV17",
+    "value": 60
+  },
+  "wrappedHamPremium": {
+    "label": "优质包裹火腿",
+    "asset": "wrappedHamPremiumV17",
+    "value": 75
+  },
+  "wrappedHamPerfect": {
+    "label": "完美包裹火腿",
+    "asset": "wrappedHamPerfectV17",
+    "value": 90
+  }
+}

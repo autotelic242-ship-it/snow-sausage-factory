@@ -1,0 +1,79 @@
+{
+  "releaseCandidate": "25.0.0-commercial-launch",
+  "save": {
+    "backupSuffix": ".backup",
+    "emergencySuffix": ".emergency",
+    "heartbeatSeconds": 15,
+    "checksum": "fnv1a32",
+    "maximumBackupAgeDays": 30
+  },
+  "device": {
+    "lowMemoryGB": 4,
+    "lowCoreCount": 4,
+    "highMemoryGB": 8,
+    "highCoreCount": 8,
+    "defaultTier": "balanced"
+  },
+  "governor": {
+    "emergencyBelowFps": 38,
+    "emergencySeconds": 2.5,
+    "recoverAboveFps": 54,
+    "recoverSeconds": 10,
+    "longFrameMs": 42,
+    "maxLongFramesPerSample": 6,
+    "trimIntervalSeconds": 2
+  },
+  "caps": {
+    "high": {
+      "particles": 170,
+      "flights": 52,
+      "popups": 30,
+      "customers": 12,
+      "beltItems": 30
+    },
+    "balanced": {
+      "particles": 110,
+      "flights": 38,
+      "popups": 24,
+      "customers": 9,
+      "beltItems": 24
+    },
+    "low": {
+      "particles": 62,
+      "flights": 24,
+      "popups": 16,
+      "customers": 7,
+      "beltItems": 18
+    },
+    "safe": {
+      "particles": 24,
+      "flights": 14,
+      "popups": 10,
+      "customers": 5,
+      "beltItems": 12
+    }
+  },
+  "input": {
+    "baseRadius": 68,
+    "largeRadius": 82,
+    "knobRadius": 29,
+    "largeKnobRadius": 35,
+    "maxDistance": 48,
+    "largeMaxDistance": 58,
+    "deadzone": 0.12,
+    "safeTop": 680,
+    "safeBottom": 110,
+    "safeSide": 78
+  },
+  "resume": {
+    "toastSeconds": 3.2,
+    "backgroundPauseThresholdSeconds": 2,
+    "longBackgroundSeconds": 45
+  },
+  "health": {
+    "inventoryHardCap": 9999,
+    "moneyHardCap": 99999999,
+    "maxBeltProgress": 1.5,
+    "maxCustomersPersisted": 0
+  }
+}

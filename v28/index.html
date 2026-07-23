@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<script>document.documentElement.classList.add("apk-mode");window.__ANDROID_APK__=true;</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#eaf4f8">
+<meta name="description" content="雪原香肠工坊 V28 完整版手机适配">
+<title>雪原香肠工坊 V28 完整版手机适配</title>
+<link rel="stylesheet" href="css/game_v263.css">
+</head>
+<body>
+<div id="apk-cover" aria-label="雪原香肠工坊移动版封面">
+  <img src="assets/apk-cover.jpg" alt="雪原香肠工坊移动版">
+  <div class="apk-cover-progress"><span></span></div>
+  <strong>正在启动完整工厂</strong><span class="apk-status">准备完整工厂资源 0%</span>
+</div>
+<div id="page-shell">
+  <header id="desktop-header">
+    <div class="brand"><span class="brand-mark"></span><div><strong>雪原香肠工坊</strong><span>V28 完整版手机适配</span></div></div>
+    <div class="window-tools"><em>窗口大小</em><button data-window-size="small" onclick="V263SetWindowSize('small')">小</button><button data-window-size="medium" onclick="V263SetWindowSize('medium')">中</button><button data-window-size="large" onclick="V263SetWindowSize('large')">大</button></div>
+  </header>
+  <main id="stage-wrap">
+    <section id="game-card">
+      <div id="app"><canvas id="game" width="720" height="1280" aria-label="雪原香肠工坊游戏画面"></canvas></div>
+      <div id="loading"><div class="loading-card"><h1>雪原香肠工坊</h1><p>正在载入完整版工厂与全部生产线</p><div id="loading-bar"><span></span></div><span id="loading-label">准备资源 0%</span></div></div>
+      <div id="recovery-overlay" hidden><div class="recovery-card"><h2>画面已安全暂停</h2><p>游戏进度会由双备份存档保护。</p><p id="recovery-message">检测到画面异常</p><button onclick="V263RuntimeGuard.reload()">重新载入稳定模式</button></div></div>
+    </section>
+  </main>
+  <footer id="page-footer">默认使用“中”窗口，不再占满桌面浏览器；现有V26存档继续保留。</footer>
+</div>
+<div id="orientation-hint"><strong>请竖屏游玩</strong><span>旋转设备后将自动恢复</span></div>
+<script>
+window.__apkBootErrors=[];
+window.addEventListener('error',function(e){window.__apkBootErrors.push(String(e.message||e.error||'error'));var l=document.getElementById('loading-label');if(l)l.textContent='启动错误：'+(e.message||'未知错误');});
+window.addEventListener('unhandledrejection',function(e){var m=(e.reason&&e.reason.message)||e.reason||'未知错误';window.__apkBootErrors.push(String(m));var l=document.getElementById('loading-label');if(l)l.textContent='资源错误：'+m;});
+</script>
+<script src="js/core/AssetLoader.js"></script>
+<script src="js/core/SaveManager.js"></script><script src="js/core/ObjectPool.js"></script><script src="js/core/SceneManager.js"></script><script src="js/core/BootUI.js"></script><script src="js/core/Analytics.js"></script><script src="js/core/CommercialBridge.js"></script><script src="js/core/PlatformBridge.js"></script><script src="js/core/LiveOpsManager.js"></script>
+<script src="js/config.generated_v263.js"></script>
+<script src="js/core/DisplayShellV263.js"></script>
+<script src="js/core/RuntimeGuardV263.js"></script>
+<script src="js/visual_system_v263.js"></script>
+<script src="js/game_v263.js"></script>
+<script>
+(function(){
+  if(!document.documentElement.classList.contains('apk-mode')) return;
+  var cover=document.getElementById('apk-cover');
+  var status=cover&&cover.querySelector('.apk-status');
+  var hide=function(){
+    if(!cover) return;
+    cover.classList.add('game-ready');
+    cover.hidden=true;
+    cover.style.display='none';
+    setTimeout(function(){ if(cover&&cover.parentNode)cover.remove(); },50);
+  };
+  window.addEventListener('v8-game-ready',hide,{once:true});
+  window.addEventListener('v8-game-error',function(e){
+    if(status) status.textContent='启动失败：'+String(e.detail||'未知错误')+' · 点击重试';
+    if(cover){cover.style.pointerEvents='auto';cover.onclick=function(){location.reload();};}
+  });
+  // Handles the rare case where readiness was emitted before this script ran.
+  if(window.__GAME_READY__) hide();
+  setTimeout(function(){
+    if(window.__GAME_READY__) { hide(); return; }
+    if(status) status.textContent='仍在加载本地素材 '+Math.round((window.__BOOT_PROGRESS__||0)*100)+'%';
+  },12000);
+  setTimeout(function(){
+    if(window.__GAME_READY__) { hide(); return; }
+    if(status) status.textContent=(window.__BOOT_FAILED__?'启动失败：'+window.__BOOT_FAILED__:'启动超时，请点击重新载入');
+    if(cover){cover.style.pointerEvents='auto';cover.onclick=function(){location.reload();};}
+  },25000);
+  document.addEventListener('touchmove',function(e){ if(e.target===document.body)e.preventDefault(); },{passive:false});
+})();
+</script>
+</body></html>

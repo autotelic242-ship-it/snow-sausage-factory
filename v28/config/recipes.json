@@ -1,0 +1,40 @@
+{
+  "cheeseSausage": {
+    "id": "cheeseSausage",
+    "title": "芝士香肠",
+    "formula": "1份熟香肠 + 1份芝士 = 1份芝士香肠",
+    "price": 12,
+    "region": "cheese",
+    "ingredientA": "cooked",
+    "ingredientB": "cheese",
+    "output": "cheeseSausage",
+    "steps": [
+      "到烟熏炉右侧领取熟香肠",
+      "到芝士区左上领取芝士",
+      "熟香肠和芝士分两次投入芝士工坊",
+      "机器每消耗1份熟香肠与1份芝士，产出1份芝士香肠",
+      "从工坊右侧领取成品，送到下方芝士柜台",
+      "柜台自动出售，每份收入 $12"
+    ]
+  },
+  "spicyBox": {
+    "id": "spicyBox",
+    "title": "辣味礼盒",
+    "formula": "1份熟香肠 + 1份辣椒酱 = 1份辣味礼盒",
+    "price": 18,
+    "exportPrice": 25,
+    "region": "spice",
+    "ingredientA": "cooked",
+    "ingredientB": "chili",
+    "output": "spicyBox",
+    "steps": [
+      "到烟熏炉右侧领取熟香肠",
+      "到辣味区左上领取辣椒酱",
+      "熟香肠和辣椒酱分两次投入辣味工坊",
+      "机器每消耗1份熟香肠与1份辣椒酱，产出1份辣味礼盒",
+      "从工坊右侧领取礼盒，送到下方出口台",
+      "普通阶段每份收入 $18",
+      "累计营业额达到 $850 解锁国际出口后，每份提升到 $25"
+    ]
+  }
+}

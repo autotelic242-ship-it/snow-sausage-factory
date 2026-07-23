@@ -238,7 +238,7 @@ const V = {
   },
   afterMachine(ctx,type,machine,screen,scale,game){
     if(this.cfg.stage<23)return;const active=(type==='oven'&&game.ovenQueue>0)||(type==='slicer'&&game.raw>0)||(type==='giantSlicer'&&game.giant.state!=='empty')||(type==='hamWrapper'&&game.ham.state!=='empty')||(type==='beltRouter'&&game.regions.logistics);
-    if(active&&this.assets.steamSheetV23&&['oven','cheeseMixer','spiceMixer','hamWrapper'].includes(type)){const steamFrames=Math.max(1,Math.floor((this.assets.steamSheetV23.naturalWidth||this.assets.steamSheetV23.width)/180));const frame=Math.floor(this.time*8)%steamFrames;ctx.save();ctx.globalAlpha=.52;ctx.drawImage(this.assets.steamSheetV23,frame*180,0,180,220,screen.x-70*scale,screen.y-330*scale,140*scale,170*scale);ctx.restore();}
+    if(active&&this.assets.steamSheetV23&&['oven','cheeseMixer','spiceMixer','hamWrapper'].includes(type)){const steamFrames=Math.max(1,Math.floor((this.assets.steamSheetV23.__logicalWidth||this.assets.steamSheetV23.naturalWidth||this.assets.steamSheetV23.width)/180));const frame=Math.floor(this.time*8)%steamFrames;ctx.save();ctx.globalAlpha=.52;ctx.drawImage(this.assets.steamSheetV23,frame*180,0,180,220,screen.x-70*scale,screen.y-330*scale,140*scale,170*scale);ctx.restore();}
     if(active&&this.assets.lightBloomV21){const idx=type==='hamWrapper'?2:type==='oven'?1:0;ctx.save();ctx.globalCompositeOperation='screen';ctx.globalAlpha=.12+.035*Math.sin(this.time*5);ctx.drawImage(this.assets.lightBloomV21,idx*256,0,256,256,screen.x-100*scale,screen.y-180*scale,200*scale,200*scale);ctx.restore();}
     if(this.cfg.stage>=26&&this.assets.materialRimV26){
       const level=typeof machineVisualLevel==='function'?machineVisualLevel(type):0;

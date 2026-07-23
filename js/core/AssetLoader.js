@@ -21,7 +21,8 @@ V8.AssetLoader = class AssetLoader {
 
   static loadImage(name, src, timeoutMs = 15000, retries = 2) {
     const version = encodeURIComponent(window.GAME_CONFIG?.game?.contentVersion || '');
-    const url = `${src}${src.includes('?') ? '&' : '?'}v=${version}`;
+    const apkMode=document.documentElement.classList.contains('apk-mode');
+    const url = apkMode ? src : `${src}${src.includes('?') ? '&' : '?'}v=${version}`;
 
     if (!this.urlCache.has(url)) {
       this.urlCache.set(url, new Promise((resolve) => {
@@ -35,8 +36,17 @@ V8.AssetLoader = class AssetLoader {
             settled = true;
             clearTimeout(timer);
             if (success) {
-              try { await image.decode?.(); } catch {}
-              resolve({ asset: image, fallback: false });
+              // image.onload already guarantees the bitmap is usable. Some Android
+              // WebView builds can leave image.decode() pending forever for local
+              // WebP files, which previously froze the whole boot sequence.
+              if (!apkMode && typeof image.decode === 'function') {
+                Promise.race([
+                  image.decode().catch(() => undefined),
+                  new Promise(done => setTimeout(done, 1200))
+                ]).finally(() => resolve({ asset: image, fallback: false }));
+              } else {
+                resolve({ asset: image, fallback: false });
+              }
               return;
             }
             attempt += 1;
@@ -44,7 +54,15 @@ V8.AssetLoader = class AssetLoader {
             else resolve({ asset: V8.AssetLoader.placeholder('asset'), fallback: true });
           };
           const timer = setTimeout(() => finish(false), timeoutMs);
-          image.onload = () => finish(true);
+          image.onload = () => {
+            const sourceScale = Number(window.ASSET_SOURCE_SCALE?.[src] || 1);
+            try {
+              Object.defineProperty(image, '__sourceScale', { value: sourceScale, configurable: true });
+              Object.defineProperty(image, '__logicalWidth', { value: (image.naturalWidth || image.width) / sourceScale, configurable: true });
+              Object.defineProperty(image, '__logicalHeight', { value: (image.naturalHeight || image.height) / sourceScale, configurable: true });
+            } catch {}
+            finish(true);
+          };
           image.onerror = () => finish(false);
           image.src = url;
         };
@@ -61,9 +79,10 @@ V8.AssetLoader = class AssetLoader {
 
   static async load(manifest, onProgress = () => {}, options = {}) {
     const entries = Object.entries(manifest);
+    const apkMode = document.documentElement.classList.contains('apk-mode');
     const assets = {};
     const fallbacks = [];
-    const concurrency = Math.max(2, Math.min(8, options.concurrency || 4));
+    const concurrency = apkMode ? 2 : Math.max(2, Math.min(8, options.concurrency || 4));
     let cursor = 0;
     let completed = 0;
 
@@ -74,14 +93,14 @@ V8.AssetLoader = class AssetLoader {
         const result = await V8.AssetLoader.loadImage(
           name,
           src,
-          options.timeoutMs || 15000,
-          options.retries ?? 2
+          options.timeoutMs || (apkMode ? 8000 : 15000),
+          options.retries ?? (apkMode ? 1 : 2)
         );
         assets[name] = result.asset;
         if (result.fallback) fallbacks.push(name);
         completed += 1;
         onProgress(completed / entries.length, name, { fallbacks: [...fallbacks] });
-        await new Promise(requestAnimationFrame);
+        await new Promise(done => apkMode ? setTimeout(done, 0) : requestAnimationFrame(done));
       }
     };
 

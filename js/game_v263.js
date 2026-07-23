@@ -10,27 +10,32 @@ const analytics=new V13.Analytics(CFG.commercial.analytics.storageKey,CFG.commer
 const commercialBridge=new V13.CommercialBridge(CFG.commercial,analytics);
 
 const canvas=document.getElementById('game');
-const ctx=canvas.getContext('2d',{alpha:false,desynchronized:true});
+const ctx=canvas.getContext('2d',{alpha:false});
 const W=GCFG.width,H=GCFG.height,WORLD_W=GCFG.worldWidth,WORLD_H=GCFG.worldHeight,PLAYER_W=160,PLAYER_H=220,CUSTOMER_W=144,CUSTOMER_H=200,FRAMES=8,MACHINE_FRAMES=12,TAU=Math.PI*2;
 ctx.imageSmoothingEnabled=true;
 ctx.imageSmoothingQuality='high';
 
 platformBridge.login().then(user=>platformBridge.track('platform_login',{guest:!!user?.guest}));
-setTimeout(()=>{if(CFG.liveops.hotUpdate?.checkOnBoot)checkContentUpdate();},1400);
+if(!document.documentElement.classList.contains('apk-mode'))setTimeout(()=>{if(CFG.liveops.hotUpdate?.checkOnBoot)checkContentUpdate();},1400);
 
 const assets={};
 
 V8.AssetLoader.load(window.ASSET_MANIFEST,(progress,name,detail)=>{
   V8.BootUI.progress(progress,name,detail);
 },{
-  concurrency:(Number(navigator.deviceMemory||8)<=4||Number(navigator.hardwareConcurrency||8)<=4)?3:5,
-  timeoutMs:15000,
-  retries:2
+  concurrency:document.documentElement.classList.contains('apk-mode')?2:((Number(navigator.deviceMemory||8)<=4||Number(navigator.hardwareConcurrency||8)<=4)?3:5),
+  timeoutMs:document.documentElement.classList.contains('apk-mode')?9000:15000,
+  retries:document.documentElement.classList.contains('apk-mode')?1:2
 }).then(loadedAssets=>{
   Object.assign(assets,loadedAssets);
   game.release.fallbackAssets=[...(loadedAssets.__fallbacks||[])];
   if(game.release.fallbackAssets.length)setResumeNotice(`有 ${game.release.fallbackAssets.length} 项资源已降级显示`,5);
-  V25Visual.init(canvas,assets,CFG.visual);
+  try {
+    V25Visual.init(canvas,assets,CFG.visual);
+  } catch (visualError) {
+    console.warn('Optional visual layer disabled during Android boot', visualError);
+    game.release.visualBootError = String(visualError?.message || visualError);
+  }
   V8.BootUI.hide();
   analytics.track('session_start',{version:GCFG.version,channel:GCFG.releaseChannel||'unknown'});
   commercialBridge.checkVersion(GCFG.version).then(info=>{game.commercial.update=info;});
@@ -139,6 +144,8 @@ const game={
   upgrades:clone(CFG.upgrades)
 };
 
+window.__V28_GAME__=game;
+
 const machines=clone(CFG.machines);
 
 const queueSlots=clone(CFG.customers.queueSlots);
@@ -156,7 +163,8 @@ const lerp=(a,b,t)=>a+(b-a)*t;
 const distance=(ax,ay,bx,by)=>Math.hypot(ax-bx,ay-by);
 const smooth=t=>t*t*(3-2*t);
 const expApproach=(v,target,sharpness,dt)=>lerp(v,target,1-Math.exp(-sharpness*dt));
-function sheetWidth(image){return Number(image?.naturalWidth||image?.videoWidth||image?.width||0);}
+function sheetWidth(image){return Number(image?.__logicalWidth||image?.naturalWidth||image?.videoWidth||image?.width||0);}
+function sheetHeight(image){return Number(image?.__logicalHeight||image?.naturalHeight||image?.videoHeight||image?.height||0);}
 function availableFrames(image,frameWidth){return Math.max(1,Math.floor(sheetWidth(image)/Math.max(1,frameWidth)));}
 function safeFrame(image,frame,frameWidth){const count=availableFrames(image,frameWidth);return ((Math.floor(frame)||0)%count+count)%count;}
 function mappedStage(image,logicalStage,logicalMax,frameWidth){
@@ -175,6 +183,10 @@ function installSafeDrawImage(){
   const native=ctx.drawImage.bind(ctx);let skipped=0;
   ctx.drawImage=(source,...args)=>{
     if(!source||!sheetWidth(source))return;
+    const sourceScale=Number(source.__sourceScale||1);
+    if(sourceScale!==1&&args.length===8){
+      args[0]*=sourceScale;args[1]*=sourceScale;args[2]*=sourceScale;args[3]*=sourceScale;
+    }
     try{return native(source,...args);}catch(error){
       skipped++;game.release.skippedDraws=skipped;
       if(skipped<4)console.warn('Skipped invalid drawImage',error);
@@ -3665,7 +3677,7 @@ function render(alpha){
   resetCanvasState();
   const playerX=lerp(game.player.prevX,game.player.x,alpha),playerY=lerp(game.player.prevY,game.player.y,alpha);
   const camX=lerp(game.camera.prevX,game.camera.x,alpha),camY=lerp(game.camera.prevY,game.camera.y,alpha),zoom=game.camera.zoom;
-  const shakeX=(Math.random()*2-1)*game.shake,shakeY=(Math.random()*2-1)*game.shake*.65;
+  const mobileFull=!!window.__FULL_MOBILE_BUILD__;const shakeX=mobileFull?0:(Math.random()*2-1)*game.shake,shakeY=mobileFull?0:(Math.random()*2-1)*game.shake*.65;
   const margin=GCFG.performance.cullMargin||180;
   game.performance.culled=0;game.performance.drawn=0;
 
@@ -3785,7 +3797,7 @@ function render(alpha){
 
 function drawRankBadge(rank,x,y,size){
   const image=assets.rankBadgesV20,frame=rank.index||0;
-  if(image.width>=150*(frame+1))ctx.drawImage(image,frame*150,0,150,150,x-size/2,y-size/2,size,size);
+  if(sheetWidth(image)>=150*(frame+1))ctx.drawImage(image,frame*150,0,150,150,x-size/2,y-size/2,size,size);
   else ctx.drawImage(image,x-size/2,y-size/2,size,size);
 }
 function drawRetentionHud(){
@@ -4143,7 +4155,7 @@ function drawPause(){
   if(game.release.panelOpen){drawReleaseSettings();return;}
   ctx.fillStyle='rgba(8,25,40,.68)';ctx.fillRect(0,0,W,H);
   roundedRect(64,70,592,1140,40);ctx.fillStyle='rgba(255,255,255,.98)';ctx.fill();
-  text3D('V26.3窗口化低内存版',360,138,42,'#5bd9ec','#174e8d',7);
+  text3D('V28 完整版手机适配',360,138,42,'#5bd9ec','#174e8d',7);
   ctx.fillStyle='#173148';ctx.textAlign='center';ctx.font='800 16px Arial';
   ctx.fillText(`V${GCFG.version} · ${game.performance.fps} FPS · ${qualityKey()}画质 · ${game.release.deviceTier}设备档`,360,188);
   const button=(y,label,fill='#2e79d5')=>{
@@ -4169,7 +4181,7 @@ function drawPause(){
   ctx.fillText(`绘制 ${game.performance.drawn} · 裁剪 ${game.performance.culled} · 自动存档 ${game.hasSave?'正常':'待写入'}`,360,1040);
   ctx.fillText('P继续 · C近景切换 · T验收 · R压力测试',360,1080);
   ctx.fillStyle='#879ba8';ctx.font='700 13px Arial';
-  ctx.fillText('非透明主体 · 鲜明色彩 · 接触/投影阴影 · 2×合成',360,1142);
+  ctx.fillText('完整版玩法 · 全生产线 · 移动端低内存纹理',360,1142);
 }
 async function requestInstall(){
   if(game.installPrompt){
@@ -4252,7 +4264,7 @@ function drawStart(){
   ctx.fillStyle='rgba(10,30,48,.56)';ctx.fillRect(0,0,W,H);
   roundedRect(44,105,632,1085,44);ctx.fillStyle='rgba(255,255,255,.97)';ctx.fill();
   text3D('雪原香肠工坊',360,205,54,'#5bd9ec','#174e8d',9);
-  ctx.fillStyle='#e65d65';ctx.font='900 22px Arial';ctx.textAlign='center';ctx.fillText('V26.2 单画布稳定版',360,270);
+  ctx.fillStyle='#e65d65';ctx.font='900 22px Arial';ctx.textAlign='center';ctx.fillText('V28 完整版手机适配',360,270);
   ctx.fillStyle='#657b8e';ctx.font='700 16px Arial';ctx.fillText('单Canvas稳定渲染 · 非透明主体 · 双层阴影 · 近景镜头',360,312);
   const skin=skinConfig();ctx.save();ctx.filter=skin.filter||'none';ctx.drawImage(assets.playerCarryIdleV6,0,0,PLAYER_W,PLAYER_H,280,330,160,220);ctx.restore();
   roundedRect(120,575,480,88,29);const g=ctx.createLinearGradient(120,0,600,0);g.addColorStop(0,'#2e79d5');g.addColorStop(1,'#55d9ed');ctx.fillStyle=g;ctx.fill();ctx.fillStyle='#fff';ctx.font='900 28px Arial';

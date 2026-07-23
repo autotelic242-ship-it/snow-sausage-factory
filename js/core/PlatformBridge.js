@@ -9,9 +9,17 @@ V14.PlatformBridge=class PlatformBridge{
   }
   capability(name){return!!this.config[this.channel]?.[name];}
   guestId(){
-    let id=localStorage.getItem('snowFactoryGuestId');
-    if(!id){id='guest_'+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('snowFactoryGuestId',id);}
-    return id;
+    try{
+      let id=localStorage.getItem('snowFactoryGuestId');
+      if(!id){
+        id='guest_'+Math.random().toString(36).slice(2)+Date.now().toString(36);
+        localStorage.setItem('snowFactoryGuestId',id);
+      }
+      return id;
+    }catch{
+      if(!this._memoryGuestId)this._memoryGuestId='guest_'+Math.random().toString(36).slice(2)+Date.now().toString(36);
+      return this._memoryGuestId;
+    }
   }
   async login(){
     if(this.channel==='wechat'&&window.wx?.login)return new Promise((resolve,reject)=>window.wx.login({success:resolve,fail:reject}));

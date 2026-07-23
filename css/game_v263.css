@@ -14,6 +14,7 @@ html[data-game-size="small"]{--game-height:560px}html[data-game-size="medium"]{-
 #app{position:absolute;inset:0;overflow:hidden;background:#c8efff}
 #game{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:auto;background:#c8efff;touch-action:none}
 #loading{position:absolute;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 8%,#fff,#c8efff 62%,#a9dced)}
+#loading.hidden,#loading[hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important}
 .loading-card{width:min(86%,390px);padding:28px 24px;border-radius:28px;background:rgba(255,255,255,.96);box-shadow:0 20px 65px rgba(20,66,93,.22);text-align:center}.loading-card h1{margin:0 0 10px;font-size:25px}.loading-card p{margin:0 0 20px;color:#66808f;font-weight:700;font-size:13px}
 #loading-bar{height:14px;overflow:hidden;border-radius:999px;background:#dceaf0}#loading-bar span{display:block;width:0;height:100%;border-radius:999px;background:linear-gradient(90deg,#2f86ce,#51d9e9);transition:width .12s linear}#loading-label{display:block;margin-top:12px;color:#617b8c;font-size:12px;font-weight:800}
 #recovery-overlay{position:absolute;inset:0;z-index:45;display:grid;place-items:center;padding:22px;background:rgba(14,43,58,.88)}#recovery-overlay[hidden]{display:none}.recovery-card{width:min(90%,420px);padding:28px;border-radius:26px;background:#fff;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.25)}.recovery-card h2{margin:0 0 12px;color:#244f67}.recovery-card p{color:#69808d;line-height:1.55}.recovery-card button{border:0;border-radius:14px;padding:13px 28px;background:#2f87c7;color:#fff;font-weight:900;font-size:16px;cursor:pointer}
@@ -26,3 +27,41 @@ html[data-game-size="small"]{--game-height:560px}html[data-game-size="medium"]{-
 }
 @media(orientation:landscape) and (max-height:620px){#orientation-hint{display:grid}}
 @supports not (height:100dvh){#game-card{height:min(var(--game-height),calc(100vh - 128px))}}
+
+
+/* V26.3 Android APK portrait shell */
+#apk-cover{display:none}
+html.apk-mode,html.apk-mode body{width:100%;height:100%;min-width:0;min-height:0;overflow:hidden;background:#061b2c;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+html.apk-mode body{position:fixed;inset:0;touch-action:none}
+html.apk-mode #desktop-header,html.apk-mode #page-footer{display:none!important}
+html.apk-mode #page-shell{position:fixed;inset:0;width:100%;height:100%;min-height:0;padding:0;gap:0;display:block;background:radial-gradient(circle at 50% 18%,#1d91bc 0%,#0b4469 35%,#061b2c 100%)}
+html.apk-mode #stage-wrap{width:100%;height:100%;min-height:0;display:grid;place-items:center}
+html.apk-mode #game-card{width:min(100vw,calc(100dvh * .5625));height:min(100dvh,calc(100vw * 1.7777778));max-width:100vw;max-height:100dvh;aspect-ratio:9/16;border:0;border-radius:0;box-shadow:none;background:#c8efff}
+html.apk-mode #app,html.apk-mode #game{width:100%;height:100%;border-radius:0}
+html.apk-mode #loading{padding:max(18px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom));}
+html.apk-mode #orientation-hint{inset:0;background:radial-gradient(circle at center,#185879,#071d2e)}
+html.apk-mode #apk-cover{display:flex;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:flex-end;flex-direction:column;padding:0 11vw calc(4.5vh + env(safe-area-inset-bottom));background:#061b2c;opacity:1;transition:opacity .55s ease;pointer-events:auto}
+html.apk-mode #apk-cover.is-hidden{opacity:0;pointer-events:none}
+html.apk-mode #apk-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+html.apk-mode .apk-cover-progress{position:relative;z-index:1;width:min(72vw,420px);height:10px;border-radius:99px;overflow:hidden;background:rgba(220,248,255,.22);box-shadow:0 0 0 1px rgba(210,248,255,.28)}
+html.apk-mode .apk-cover-progress span{display:block;height:100%;width:45%;border-radius:inherit;background:linear-gradient(90deg,#f8b737,#fff0a3,#50e8f1);animation:apkLoading 1.25s ease-in-out infinite}
+html.apk-mode #apk-cover strong{position:relative;z-index:1;margin-top:15px;color:#eafbff;font-size:13px;letter-spacing:.12em;text-shadow:0 2px 10px #001523}
+@keyframes apkLoading{0%{transform:translateX(-110%)}100%{transform:translateX(240%)}}
+@media(orientation:landscape){html.apk-mode #orientation-hint{display:grid!important}}
+html.apk-mode #orientation-hint{display:none!important}
+
+/* V26.5 Android startup hard fix */
+html.apk-mode #apk-cover.game-ready{display:none!important}
+html.apk-mode #apk-cover .apk-status{position:relative;z-index:1;margin-top:10px;color:#d7f6ff;font-size:12px;font-weight:800;text-align:center;line-height:1.45;text-shadow:0 2px 10px #001523}
+
+html.apk-mode,html.apk-mode body{width:100%;height:100%;overflow:hidden;background:#a8dff4!important;overscroll-behavior:none}
+html.apk-mode #page-shell{width:100%;height:100%;display:block;background:#a8dff4}
+html.apk-mode #desktop-header,html.apk-mode #page-footer{display:none!important}
+html.apk-mode #stage-wrap{width:100%;height:100%;padding:0!important;display:flex;align-items:center;justify-content:center}
+html.apk-mode #game-card,html.apk-mode #app{width:100%;height:100%;max-width:none!important;max-height:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#a8dff4}
+html.apk-mode #game{display:block;width:100%;height:100%;object-fit:contain;filter:none!important;transform:none!important;touch-action:none;background:#a8dff4}
+html.apk-mode #loading{position:absolute;inset:0;background:linear-gradient(180deg,#b9e9fb,#e9f8ff);z-index:20}
+html.apk-mode #loading.hidden,html.apk-mode #loading[hidden]{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+html.apk-mode #apk-cover{position:fixed;inset:0;z-index:50;background:#b9e9fb;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+html.apk-mode #apk-cover img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+html.apk-mode #apk-cover strong,html.apk-mode #apk-cover .apk-status,html.apk-mode #apk-cover .apk-cover-progress{position:relative;z-index:2}
